@@ -8,7 +8,7 @@ pipeline {
         booleanParam (name : 'Fail_on_purpose',defaultValue:false,description:'Fail the  build')
     }
     tools{
-        jdk 'jdk27'
+        jdk 'jdk-27'
     }
     environment {
         APP_NAME = 'sre-lab'
