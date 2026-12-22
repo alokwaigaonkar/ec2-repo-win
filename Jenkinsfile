@@ -17,10 +17,17 @@ pipeline {
 
     stages {
 
-        stage('terraform'){
+        stage('terraform plan'){
             steps{
                 sh '''terraform init
                 terraform plan
+                '''
+            }
+        }
+        stage('terraformApply'){
+            steps{
+                sh '''
+                terraform apply
                 '''
             }
         }
