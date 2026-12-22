@@ -27,7 +27,7 @@ pipeline {
         stage('terraformApply'){
             steps{
                 sh '''
-                terraform apply
+                terraform apply -auto-approve
                 '''
             }
         }
