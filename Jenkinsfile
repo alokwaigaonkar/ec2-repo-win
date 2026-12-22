@@ -2,6 +2,12 @@ pipeline {
     agent{
         label 'agent-shared-1'
     }
+
+    environment{
+        AWS_DEFAULT_REGION = 'us-east-1'
+        AWS_ACCESS_KEY_ID = credentials('user2-key')
+        AWS_SECRET_ACCESS_KEY = credentials('user2-secret-key')
+    }
     // parameters{
     //     string (name:'TARGET',defaultValue:'dev',description:'Environment Value')
     //     choice (name:'LEVEL',choices : ['quick','full',],description : 'How much to run')
