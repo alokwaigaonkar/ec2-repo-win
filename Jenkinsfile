@@ -25,8 +25,10 @@ pipeline {
 
         stage('terraform plan'){
             steps{
+                
+                sh '''
                 aws sts get-caller-identity
-                sh '''terraform init
+                terraform init
                 terraform plan
                 '''
             }
