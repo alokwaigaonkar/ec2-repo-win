@@ -8,7 +8,7 @@ pipeline {
         stage('Dockerfile') {
             steps {
                 sh '''
-                kind load docker-image user2:1.0 --name class
+               kubectl run web --image=user2:1.0
                 '''
             }
         }
