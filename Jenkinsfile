@@ -8,7 +8,7 @@ pipeline {
         stage('Dockerfile') {
             steps {
                 sh '''
-              docker images list
+              docker images
                 '''
             }
         }
