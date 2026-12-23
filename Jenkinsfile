@@ -8,7 +8,7 @@ pipeline {
         stage('Dockerfile') {
             steps {
                 sh '''
-              kubectl get pod
+              docker push web:user2:1.0
                 '''
             }
         }
