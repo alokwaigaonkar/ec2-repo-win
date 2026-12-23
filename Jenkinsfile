@@ -8,7 +8,7 @@ pipeline {
         stage('Dockerfile') {
             steps {
                 sh '''
-              docker push "web:user2.1.0"
+              docker images list
                 '''
             }
         }
