@@ -11,7 +11,7 @@ pipeline {
                                  usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
                     sh '''
                         echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
-                        docker push $IMAGE:$TAG
+                        docker push web:app-user2:1.0
                         docker logout
                     '''
                 }
