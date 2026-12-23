@@ -8,7 +8,7 @@ pipeline {
         stage('Dockerfile') {
             steps {
                 sh '''
-               kubectl run web --image=user2:1.0
+              kubectl get pod
                 '''
             }
         }
