@@ -5,11 +5,16 @@ pipeline {
 
     stages {
 
-        stage('Dockerfile') {
+        stage('Push to Docker Hub') {
             steps {
-                sh '''
-              docker push "web:app-user:1.0"
-                '''
+                withCredentials([usernamePassword(credentialsId: 'docker-user2',
+                                 usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
+                    sh '''
+                        echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
+                        docker push $IMAGE:$TAG
+                        docker logout
+                    '''
+                }
             }
         }
 
