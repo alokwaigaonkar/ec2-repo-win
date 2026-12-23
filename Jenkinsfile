@@ -3,11 +3,11 @@ pipeline {
         label 'agent-shared-1'
     }
 
-    environment{
-        AWS_DEFAULT_REGION = "us-east-1"
-        AWS_ACCESS_KEY_ID = credentials('user2-key')
-        AWS_SECRET_ACCESS_KEY = credentials('user2-secret-key')
-    }
+    // environment{
+    //     AWS_DEFAULT_REGION = "us-east-1"
+    //     AWS_ACCESS_KEY_ID = credentials('user2-key')
+    //     AWS_SECRET_ACCESS_KEY = credentials('user2-secret-key')
+    // }
     // parameters{
     //     string (name:'TARGET',defaultValue:'dev',description:'Environment Value')
     //     choice (name:'LEVEL',choices : ['quick','full',],description : 'How much to run')
@@ -23,22 +23,30 @@ pipeline {
 
     stages {
 
-        stage('terraform plan'){
-            steps{
+        // stage('terraform plan'){
+        //     steps{
                 
-                sh '''
-                aws sts get-caller-identity
-                terraform init
-                terraform plan
+        //         sh '''
+        //         aws sts get-caller-identity
+        //         terraform init
+        //         terraform plan
+        //         '''
+        //     }
+        // }
+        // stage('terraformApply'){
+        //     steps{
+        //         sh '''
+        //         terraform apply -auto-approve
+        //         '''
+        //     }
+
+        stage('Dockerfile'){
+            steps{
+                sh ''' 
+                docker build -t app-user2:1.0 .
                 '''
             }
         }
-        stage('terraformApply'){
-            steps{
-                sh '''
-                terraform apply -auto-approve
-                '''
-            }
         }
     //     stage('Always run'){
     //         steps{
